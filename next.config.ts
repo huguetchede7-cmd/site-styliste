@@ -1,9 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  reactStrictMode: true,
+  transpilePackages: ['three'],
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'mduqjpjdzdppcjsqveqg.supabase.co' }],
+  },
 };
 
 export default nextConfig;
