@@ -177,7 +177,7 @@ function Dress({ smooth }: { smooth: Ref }) {
 export default function Scene({ progress }: { progress: Ref }) {
   const smooth = useRef(0);
   return (
-    <Canvas className="gl" aria-hidden="true" dpr={[1, 1.75]} camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.7, 10] }} gl={{ antialias: true, alpha: true }}>
+    <Canvas className="gl" aria-hidden="true" dpr={[1, 1.25]} camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.7, 10] }} gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}>
       <fog attach="fog" args={['#0d2420', 9, 22]} />
       <hemisphereLight args={['#a8d4c4', '#2a1a10', 0.6]} />
       <directionalLight position={[4, 6, 5]} intensity={2} color="#ffe2b0" />
