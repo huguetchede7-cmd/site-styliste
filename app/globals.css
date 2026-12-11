@@ -62,3 +62,13 @@ form .btn{justify-self:start}.okmsg{color:#7fd6a4}.errmsg{color:#ff8f8f}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 24px}
 .dl dt{color:var(--mute)}
 .dl dd{margin:0}
+.arow{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+.arow b{font:500 1.2rem var(--serif),serif}
+.mut{color:var(--mute);font-size:.92rem}
+.tag{display:inline-block;font-size:.78rem;padding:2px 10px;border:1px solid var(--line);border-radius:99px;margin-left:8px;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn.sm{padding:6px 14px;font-size:.9rem}
+.btn.danger{border-color:#ff8f8f;color:#ff8f8f}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details[open]{display:flex;gap:8px;align-items:center}
