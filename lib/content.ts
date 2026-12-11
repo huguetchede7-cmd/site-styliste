@@ -49,7 +49,8 @@ export const steps = [
 ];
 
 export const services = [
-  ['Création sur mesure', 'Une tenue conçue selon vos mesures et vos envies. [Délais à confirmer]'],
-  ['Tenues de cérémonie', 'Mariage, baptême, fête : pour vous et vos proches. [À confirmer]'],
-  ['Collaborations', 'Défilés, shootings, partenariats avec des marques ou des créateurs.'],
+  ['Création sur mesure', 'Une tenue conçue selon vos mesures et vos envies. À partir de 25 000 FCFA. Délai : 2 à 3 semaines.'],
+  ['Tenues de cérémonie', 'Mariage, baptême, fête : pour vous et vos proches. À partir de 40 000 FCFA. Délai : 3 à 4 semaines.'],
+  ['Retouches et ajustements', 'Ourlets, rétrécissements, réparations. À partir de 2 000 FCFA. Délai : 2 à 5 jours.'],
+  ['Collaborations', 'Défilés, shootings, partenariats avec des marques ou des créateurs. Sur devis.'],
 ];
