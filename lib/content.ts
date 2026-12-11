@@ -1,4 +1,4 @@
-export const brand = { name: 'Nom de la marque', tagline: 'Création vestimentaire, Cotonou.' };
+export const brand = { name: 'HBC Atelier', tagline: 'Création vestimentaire, Bénin.' };
 
 export const panels = [
   { a: -1, b: 0.12, title: brand.name, text: brand.tagline, hero: true },

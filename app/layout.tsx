@@ -6,7 +6,7 @@ const serif = Bodoni_Moda({ subsets: ['latin'], variable: '--serif', style: ['no
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--sans' });
 
 export const metadata: Metadata = {
-  title: 'Nom de la marque – Styliste, Bénin',
+  title: 'HBC Atelier – Styliste, Bénin',
   description: 'Création vestimentaire sur mesure et collections. [À valider avec le styliste]',
 };
 export const viewport: Viewport = { viewportFit: 'cover', themeColor: '#11123a' };

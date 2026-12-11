@@ -12,7 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = await getCollection(slug);
-  return c ? { title: `${c.nom} – Nom de la marque`, description: c.intro } : {};
+  return c ? { title: `${c.nom} – HBC Atelier`, description: c.intro } : {};
 }
 
 export default async function CollectionPage({ params }: Props) {

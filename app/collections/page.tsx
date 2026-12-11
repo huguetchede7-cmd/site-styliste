@@ -7,7 +7,7 @@ import { getCollections } from '@/lib/data';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Collections – Nom de la marque',
+  title: 'Collections – HBC Atelier',
   description: 'Les collections et créations sur mesure. [À valider avec le styliste]',
 };
 
