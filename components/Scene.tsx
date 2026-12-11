@@ -1,6 +1,6 @@
 'use client';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useMemo, useRef, type MutableRefObject } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 
 type Ref = MutableRefObject<number>;
@@ -82,12 +82,24 @@ function makeDressGeometry() {
 }
 
 function Rig({ progress, smooth }: { progress: Ref; smooth: Ref }) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    const redraw = () => invalidate();
+    window.addEventListener('scroll', redraw, { passive: true });
+    window.addEventListener('resize', redraw);
+    return () => {
+      window.removeEventListener('scroll', redraw);
+      window.removeEventListener('resize', redraw);
+    };
+  }, [invalidate]);
+
   useFrame(({ camera, size }) => {
     smooth.current += (progress.current - smooth.current) * 0.12;
     const { a, b, k } = key(smooth.current);
     const narrow = size.width < size.height;
     camera.position.set(lerp(a.p[0], b.p[0], k), lerp(a.p[1], b.p[1], k), lerp(a.p[2], b.p[2], k) * (narrow ? 1.25 : 1));
     camera.lookAt(0, lerp(a.ly, b.ly, k) - (narrow ? 0.35 : 0), 0);
+    if (Math.abs(progress.current - smooth.current) > 0.0005) invalidate();
   });
   return null;
 }
@@ -177,8 +189,7 @@ function Dress({ smooth }: { smooth: Ref }) {
 export default function Scene({ progress }: { progress: Ref }) {
   const smooth = useRef(0);
   return (
-    <Canvas className="gl" aria-hidden="true" dpr={[1, 1.25]} camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.7, 10] }} gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}>
-      <fog attach="fog" args={['#0d2420', 9, 22]} />
+<Canvas className="gl" aria-hidden="true" frameloop="demand" dpr={[1, 1.25]} camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.7, 10] }} gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}>      <fog attach="fog" args={['#0d2420', 9, 22]} />
       <hemisphereLight args={['#a8d4c4', '#2a1a10', 0.6]} />
       <directionalLight position={[4, 6, 5]} intensity={2} color="#ffe2b0" />
       <directionalLight position={[-5, 3, -4]} intensity={1.4} color="#5fbfa0" />
