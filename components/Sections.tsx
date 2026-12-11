@@ -12,7 +12,7 @@ export default async function Sections() {
       <section className="sec" id="createur"><div className="in two">
         <div className="portrait">Portrait du créateur (à fournir)</div>
         <div><h2>Le créateur</h2>
-          <p>[Parcours, inspirations et valeurs à renseigner avec le styliste.]</p></div>
+          <p>HBC Atelier est né d’une conviction : un vêtement doit raconter celui qui le porte. Entre les savoir-faire du Bénin et un regard contemporain, Hugues Best Carter compose des silhouettes élégantes, faites pour durer.</p></div>
       </div></section>
 
       <section className="sec" id="collections"><div className="in">

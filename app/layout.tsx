@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'HBC Atelier – Styliste, Bénin',
   description: 'Création vestimentaire sur mesure et collections. [À valider avec le styliste]',
 };
-export const viewport: Viewport = { viewportFit: 'cover', themeColor: '#11123a' };
+export const viewport: Viewport = { viewportFit: 'cover', themeColor: '#0d2420' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

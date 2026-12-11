@@ -28,12 +28,12 @@ function key(p: number) {
 function makeTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#2b2f8f'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#1f5a4c'; g.fillRect(0, 0, 256, 256);
   const diamond = (cx: number, cy: number, r: number, col: string) => {
     g.fillStyle = col; g.beginPath(); g.moveTo(cx, cy - r); g.lineTo(cx + r, cy); g.lineTo(cx, cy + r); g.lineTo(cx - r, cy); g.fill();
   };
   for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
-    diamond(x * 64 + 32, y * 64 + 32, 24, '#e0a83c'); diamond(x * 64 + 32, y * 64 + 32, 12, '#11123a');
+    diamond(x * 64 + 32, y * 64 + 32, 24, '#c9a24b'); diamond(x * 64 + 32, y * 64 + 32, 12, '#0d2420');
   }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3);
@@ -104,7 +104,7 @@ function Dress({ smooth }: { smooth: Ref }) {
 
   const fabric = {
     map: tex, bumpMap: bump, bumpScale: 0.03, roughness: 0.65,
-    sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color('#e0a83c'),
+    sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color('#c9a24b'),
     side: THREE.DoubleSide, transparent: true,
   };
 
@@ -132,11 +132,11 @@ function Dress({ smooth }: { smooth: Ref }) {
       <mesh geometry={geo}><meshPhysicalMaterial ref={add} {...fabric} /></mesh>
       <mesh position={[0, 1.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.27, 0.03, 12, 48]} />
-        <meshStandardMaterial ref={add} color="#e0a83c" metalness={0.8} roughness={0.25} transparent />
+        <meshStandardMaterial ref={add} color="#c9a24b" metalness={0.8} roughness={0.25} transparent />
       </mesh>
       <mesh position={[0, 0.012, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.04, 0.015, 8, 96]} />
-        <meshStandardMaterial ref={add} color="#e0a83c" metalness={0.8} roughness={0.25} transparent />
+        <meshStandardMaterial ref={add} color="#c9a24b" metalness={0.8} roughness={0.25} transparent />
       </mesh>
 
       {/* Bras : manche en tissu, avant-bras et main */}
@@ -178,16 +178,16 @@ export default function Scene({ progress }: { progress: Ref }) {
   const smooth = useRef(0);
   return (
     <Canvas className="gl" aria-hidden="true" dpr={[1, 1.75]} camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.7, 10] }} gl={{ antialias: true, alpha: true }}>
-      <fog attach="fog" args={['#11123a', 9, 22]} />
-      <hemisphereLight args={['#aab0ff', '#2a1a10', 0.6]} />
+      <fog attach="fog" args={['#0d2420', 9, 22]} />
+      <hemisphereLight args={['#a8d4c4', '#2a1a10', 0.6]} />
       <directionalLight position={[4, 6, 5]} intensity={2} color="#ffe2b0" />
-      <directionalLight position={[-5, 3, -4]} intensity={1.4} color="#6f7cff" />
+      <directionalLight position={[-5, 3, -4]} intensity={1.4} color="#5fbfa0" />
       <pointLight position={[0, 2.4, 2.5]} intensity={8} distance={7} color="#ffd9a0" />
       <Rig progress={progress} smooth={smooth} />
       <Dress smooth={smooth} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
         <circleGeometry args={[4.5, 64]} />
-        <meshBasicMaterial color="#e0a83c" transparent opacity={0.1} />
+        <meshBasicMaterial color="#c9a24b" transparent opacity={0.1} />
       </mesh>
     </Canvas>
   );
