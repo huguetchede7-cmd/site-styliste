@@ -79,3 +79,5 @@ details[open]{display:flex;gap:8px;align-items:center}
 .seal{display:flex;align-items:center;text-decoration:none}
 .seal svg{width:46px;height:46px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-seal{display:block;width:clamp(150px,34vw,220px);height:auto;margin:0 auto 18px}
+.track.lite .hero-seal{margin-left:0}

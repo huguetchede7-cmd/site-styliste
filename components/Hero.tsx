@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { panels } from '@/lib/content';
+import Seal from '@/components/Seal';
 
 const Scene = dynamic(() => import('./Scene'), { ssr: false });
 
@@ -51,7 +52,7 @@ export default function Hero() {
         {is3d && <Scene progress={progress} />}
         {panels.map((p) => (
           <div key={p.title} data-panel className={`panel${p.hero ? ' c top' : ''}${p.cta ? ' c' : ''}`}>
-            {p.hero ? <h1>{p.title}</h1> : <h2>{p.title}</h2>}
+            {p.hero ? (<><Seal className="hero-seal" /><h1 className="sr">{p.title}</h1></>) : <h2>{p.title}</h2>}
             <p>{p.text}</p>
             {p.cta && (
               <div className="btns">
