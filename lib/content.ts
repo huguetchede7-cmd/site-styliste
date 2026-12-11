@@ -1,4 +1,8 @@
-export const brand = { name: 'HBC Atelier', tagline: 'Création vestimentaire, Bénin.' };
+export const brand = {
+  name: 'HBC Atelier',
+  tagline: 'Création vestimentaire, Bénin.',
+  whatsapp: '2290191757376', // à remplacer
+};
 
 export const panels = [
   { a: -1, b: 0.12, title: brand.name, text: brand.tagline, hero: true },

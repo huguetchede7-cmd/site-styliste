@@ -12,14 +12,22 @@ export default function Home() {
         <Hero />
         <Sections />
         <section className="sec" id="contact">
-          <div className="in two">
-            <div>
-              <h2>Parlons de votre projet</h2>
-              <p>Décrivez la tenue que vous imaginez. Le styliste vous répond personnellement.</p>
-            </div>
-            <ContactForm />
-          </div>
-        </section>
+  <div className="in two">
+    <div>
+      <h2>Parlons de votre projet</h2>
+      <p>Décrivez la tenue que vous imaginez. Le styliste vous répond personnellement.</p>
+      <a
+        className="btn main"
+        href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent('Bonjour, je souhaite une création sur mesure.')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Écrire sur WhatsApp
+      </a>
+    </div>
+    <ContactForm />
+  </div>
+</section>
       </main>
       <footer className="ftr"><div className="in"><span>© {new Date().getFullYear()} {brand.name}</span><span>Mentions légales · Confidentialité</span></div></footer>
     </>

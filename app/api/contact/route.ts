@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { Resend } from 'resend';
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const schema = z.object({
   nom: z.string().trim().min(2, 'Indiquez votre nom.').max(120),
@@ -8,7 +10,7 @@ const schema = z.object({
   tel: z.string().trim().max(40).optional(),
   type: z.string().trim().max(60),
   message: z.string().trim().min(10, 'Décrivez votre demande en quelques mots.').max(4000),
-  consent: z.literal('on', { errorMap: () => ({ message: 'Le consentement est obligatoire.' }) }),
+  consent: z.literal('on', { error: 'Le consentement est obligatoire.' }),
   website: z.string().max(0).optional(),
 });
 
@@ -29,6 +31,19 @@ export async function POST(req: Request) {
     console.error('Supabase :', error.message);
     return NextResponse.json({ error: 'Envoi impossible. Réessayez dans un instant.' }, { status: 500 });
   }
+
+  try {
+  const { error: mailError } = await resend.emails.send({
+    from: 'HBC Atelier <onboarding@resend.dev>',
+    to: 'huguetchede7@gmail.com',
+    replyTo: d.email,
+    subject: `Nouvelle demande : ${d.type}`,
+    text: `Nom : ${d.nom}\nE-mail : ${d.email}\nTél : ${d.tel || '-'}\nType : ${d.type}\n\n${d.message}`,
+  });
+  if (mailError) console.error('E-mail :', mailError.message);
+} catch (e) {
+  console.error('E-mail :', e);
+}
 
   return NextResponse.json({ ok: true });
 }
