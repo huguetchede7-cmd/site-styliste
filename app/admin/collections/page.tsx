@@ -22,6 +22,7 @@ export default async function AdminCollections() {
           </div>
           <div className="acts">
             <Link className="btn sm" href={`/admin/collections/${c.id}`}>Modifier</Link>
+            <Link className="btn sm" href={`/admin/collections/${c.id}/pieces`}>Pièces</Link>
             <form action={setStatus}>
               <input type="hidden" name="id" value={c.id} />
               <input type="hidden" name="status" value={c.status === 'published' ? 'draft' : 'published'} />

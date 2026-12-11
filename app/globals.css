@@ -72,3 +72,7 @@ form .btn{justify-self:start}.okmsg{color:#7fd6a4}.errmsg{color:#ff8f8f}
 details summary{list-style:none;cursor:pointer}
 details summary::-webkit-details-marker{display:none}
 details[open]{display:flex;gap:8px;align-items:center}
+.ath{width:48px;height:64px;flex:none;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:var(--bg2)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.thumb button{margin-top:6px}

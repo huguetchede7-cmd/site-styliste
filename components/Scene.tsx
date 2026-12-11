@@ -24,6 +24,7 @@ function key(p: number) {
   return { a, b, k };
 }
 
+// Motif géométrique du tissu
 function makeTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d')!;
@@ -36,7 +37,48 @@ function makeTexture() {
   }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3);
+  t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+// Fin tissage : donne du relief au tissu
+function makeBump() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#808080'; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#b0b0b0';
+  for (let i = 0; i < 64; i += 4) { g.fillRect(i, 0, 1, 64); g.fillRect(0, i + 2, 64, 1); }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30);
+  return t;
+}
+
+// Ombre douce sous la robe
+function makeShadow() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const grad = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(0,0,0,0.9)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+// Silhouette de la robe, avec plis qui s'élargissent vers le bas
+function makeDressGeometry() {
+  const pts = [[0.001, 0], [1.05, 0], [0.98, 0.4], [0.78, 0.95], [0.5, 1.4], [0.3, 1.7], [0.26, 1.85],
+    [0.3, 2.0], [0.36, 2.2], [0.33, 2.42], [0.2, 2.58], [0.1, 2.7], [0.09, 2.78]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const g = new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(90), 96);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const r = Math.hypot(x, z), th = Math.atan2(z, x);
+    const t = Math.min(1, Math.max(0, (1.7 - y) / 1.7));
+    const f = 1 + 0.07 * t * t * Math.sin(th * 14) + 0.03 * t * Math.sin(th * 7 + 1);
+    pos.setXYZ(i, Math.cos(th) * r * f, y + 0.025 * t * Math.sin(th * 14 + 1), Math.sin(th) * r * f);
+  }
+  g.computeVertexNormals();
+  return g;
 }
 
 function Rig({ progress, smooth }: { progress: Ref; smooth: Ref }) {
@@ -52,20 +94,26 @@ function Rig({ progress, smooth }: { progress: Ref; smooth: Ref }) {
 
 function Dress({ smooth }: { smooth: Ref }) {
   const group = useRef<THREE.Group>(null);
-  const mats = useRef<THREE.MeshStandardMaterial[]>([]);
+  const mats = useRef<THREE.Material[]>([]);
+  const shadowMat = useRef<THREE.MeshBasicMaterial>(null);
   const tex = useMemo(makeTexture, []);
-  const geo = useMemo(() => {
-    const pts = [[0.001, 0], [0.95, 0], [0.9, 0.55], [0.64, 1.2], [0.32, 1.65], [0.27, 1.85], [0.38, 2.15], [0.34, 2.4], [0.14, 2.6], [0.1, 2.78]]
-      .map(([x, y]) => new THREE.Vector2(x, y));
-    return new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(70), 64);
-  }, []);
-  const add = (m: THREE.MeshStandardMaterial | null) => { if (m && !mats.current.includes(m)) mats.current.push(m); };
+  const bump = useMemo(makeBump, []);
+  const shadow = useMemo(makeShadow, []);
+  const geo = useMemo(makeDressGeometry, []);
+  const add = (m: THREE.Material | null) => { if (m && !mats.current.includes(m)) mats.current.push(m); };
+
+  const fabric = {
+    map: tex, bumpMap: bump, bumpScale: 0.03, roughness: 0.65,
+    sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color('#e0a83c'),
+    side: THREE.DoubleSide, transparent: true,
+  };
 
   useFrame(({ size }) => {
     const p = smooth.current, { a, b, k } = key(p), g = group.current;
     if (!g) return;
     const o = sm((p - 0.02) / 0.24);
     mats.current.forEach((m) => { m.opacity = o; });
+    if (shadowMat.current) shadowMat.current.opacity = 0.6 * o;
     g.rotation.y = lerp(a.r, b.r, k);
     g.position.x = lerp(a.mx, b.mx, k) * (size.width < size.height ? 0.4 : 1);
     g.position.y = (1 - o) * -0.6;
@@ -74,11 +122,54 @@ function Dress({ smooth }: { smooth: Ref }) {
 
   return (
     <group ref={group}>
-      <mesh geometry={geo}><meshStandardMaterial ref={add} map={tex} roughness={0.55} side={THREE.DoubleSide} transparent /></mesh>
-      <mesh position={[0, 1.75, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.29, 0.035, 12, 48]} /><meshStandardMaterial ref={add} color="#e0a83c" metalness={0.7} roughness={0.3} transparent /></mesh>
-      <mesh position={[0, 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.95, 0.02, 8, 72]} /><meshStandardMaterial ref={add} color="#e0a83c" metalness={0.7} roughness={0.3} transparent /></mesh>
-      <mesh position={[0, 3, 0]} scale={[1, 1.15, 1]}><sphereGeometry args={[0.2, 24, 24]} /><meshStandardMaterial ref={add} color="#6b3f2a" roughness={0.6} transparent /></mesh>
-      <mesh position={[0, 2.78, 0]}><cylinderGeometry args={[0.07, 0.09, 0.3, 16]} /><meshStandardMaterial ref={add} color="#6b3f2a" roughness={0.6} transparent /></mesh>
+      {/* Ombre au sol */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
+        <planeGeometry args={[3.2, 3.2]} />
+        <meshBasicMaterial ref={shadowMat} map={shadow} transparent depthWrite={false} />
+      </mesh>
+
+      {/* Robe */}
+      <mesh geometry={geo}><meshPhysicalMaterial ref={add} {...fabric} /></mesh>
+      <mesh position={[0, 1.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.27, 0.03, 12, 48]} />
+        <meshStandardMaterial ref={add} color="#e0a83c" metalness={0.8} roughness={0.25} transparent />
+      </mesh>
+      <mesh position={[0, 0.012, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[1.04, 0.015, 8, 96]} />
+        <meshStandardMaterial ref={add} color="#e0a83c" metalness={0.8} roughness={0.25} transparent />
+      </mesh>
+
+      {/* Bras : manche en tissu, avant-bras et main */}
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 0.36, 2.45, 0]} rotation={[0, 0, s * 0.2]}>
+          <mesh position={[0, -0.25, 0]}>
+            <cylinderGeometry args={[0.075, 0.065, 0.55, 20]} />
+            <meshPhysicalMaterial ref={add} {...fabric} />
+          </mesh>
+          <mesh position={[0, -0.78, 0]}>
+            <cylinderGeometry args={[0.055, 0.045, 0.5, 16]} />
+            <meshStandardMaterial ref={add} color="#6b3f2a" roughness={0.55} transparent />
+          </mesh>
+          <mesh position={[0, -1.05, 0]}>
+            <sphereGeometry args={[0.05, 12, 12]} />
+            <meshStandardMaterial ref={add} color="#6b3f2a" roughness={0.55} transparent />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Cou, tête et cheveux */}
+      <mesh position={[0, 2.82, 0]}>
+        <cylinderGeometry args={[0.065, 0.085, 0.3, 16]} />
+        <meshStandardMaterial ref={add} color="#6b3f2a" roughness={0.55} transparent />
+      </mesh>
+      <mesh position={[0, 3.0, 0]} scale={[0.92, 1.15, 0.95]}>
+        <sphereGeometry args={[0.2, 32, 32]} />
+        <meshStandardMaterial ref={add} color="#6b3f2a" roughness={0.55} transparent />
+      </mesh>
+      <mesh position={[0, 3.03, -0.01]}>
+        <sphereGeometry args={[0.215, 32, 32, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+        <meshStandardMaterial ref={add} color="#16110e" roughness={0.8} transparent side={THREE.DoubleSide} />
+      </mesh>
     </group>
   );
 }
@@ -88,12 +179,16 @@ export default function Scene({ progress }: { progress: Ref }) {
   return (
     <Canvas className="gl" aria-hidden="true" dpr={[1, 1.75]} camera={{ fov: 36, near: 0.1, far: 60, position: [0, 1.7, 10] }} gl={{ antialias: true, alpha: true }}>
       <fog attach="fog" args={['#11123a', 9, 22]} />
-      <ambientLight intensity={0.55} color="#8d8fd6" />
-      <directionalLight position={[4, 6, 5]} intensity={1.5} color="#ffe2b0" />
-      <directionalLight position={[-5, 3, -4]} intensity={1.1} color="#6f7cff" />
+      <hemisphereLight args={['#aab0ff', '#2a1a10', 0.6]} />
+      <directionalLight position={[4, 6, 5]} intensity={2} color="#ffe2b0" />
+      <directionalLight position={[-5, 3, -4]} intensity={1.4} color="#6f7cff" />
+      <pointLight position={[0, 2.4, 2.5]} intensity={8} distance={7} color="#ffd9a0" />
       <Rig progress={progress} smooth={smooth} />
       <Dress smooth={smooth} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><circleGeometry args={[4.5, 64]} /><meshBasicMaterial color="#e0a83c" transparent opacity={0.1} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
+        <circleGeometry args={[4.5, 64]} />
+        <meshBasicMaterial color="#e0a83c" transparent opacity={0.1} />
+      </mesh>
     </Canvas>
   );
 }
