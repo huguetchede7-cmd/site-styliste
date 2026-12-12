@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { panels } from '@/lib/content';
 import Seal from '@/components/Seal';
 
-const Scene = dynamic(() => import('./Scene'), { ssr: false });
+const Scene = dynamic(() => import('./Ring'), { ssr: false });
 
 type Mode = 'pending' | '3d' | 'lite';
 
