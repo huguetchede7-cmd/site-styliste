@@ -92,3 +92,5 @@ details[open]{display:flex;gap:8px;align-items:center}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 85%);pointer-events:none;z-index:1}
 .panel,.bar{z-index:2}
 .track.lite .stage::after{display:none}
+.panel h1,.panel h2,.panel p{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 22px rgba(13,36,32,.95)}
+.panel p{color:var(--ink)}
