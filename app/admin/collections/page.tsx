@@ -17,7 +17,7 @@ export default async function AdminCollections() {
       {data?.map((c) => (
         <div key={c.id} className="arow">
           <div>
-            <b>{c.name}</b> <span className="tag">{LABEL[c.status]}</span>
+            <Link href={`/admin/collections/${c.id}/pieces`}><b>{c.name}</b></Link> <span className="tag">{LABEL[c.status]}</span>
             <div className="mut">{c.meta}</div>
           </div>
           <div className="acts">

@@ -87,3 +87,5 @@ details[open]{display:flex;gap:8px;align-items:center}
 .drawer a{padding:14px 0;text-decoration:none;font-size:1.1rem;border-bottom:1px solid var(--line)}
 @media(max-width:640px){.burger{display:flex}}
 @media(min-width:641px){.drawer{display:none}}
+.arow a{text-decoration:none}
+.arow a:hover b{color:var(--gold)}
