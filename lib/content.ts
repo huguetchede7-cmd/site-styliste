@@ -1,7 +1,7 @@
 export const brand = {
-  name: 'HBC Atelier',
-  tagline: 'Création vestimentaire, Bénin.',
-  whatsapp: '2290191757376', // à remplacer
+name: 'HBC Atelier',
+tagline: 'Là où le tissu devient signature.',
+whatsapp: '2290191757376', // à remplacer
 };
 
 export const panels = [

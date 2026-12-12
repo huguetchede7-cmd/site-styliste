@@ -69,9 +69,9 @@ function Looks({ progress, smooth }: { progress: Ref; smooth: Ref }) {
       const mat = m.material as THREE.MeshBasicMaterial;
       if (mat.map) mat.color.setScalar(0.22 + 0.78 * e); // les autres s'assombrissent
     });
-
-    camera.position.set(0, 0.9 - 0.8 * sm(p * 1.4), (11.2 - 2.2 * Math.sin(Math.PI * p)) * k);
-    camera.lookAt(0, -0.6 + 1.6 * (1 - sm(p / 0.14)), 0);
+const intro = 1 - sm(p / 0.14); // 1 au début, 0 une fois l'intro passée
+camera.position.set(0, 0.9 - 0.8 * sm(p * 1.4), (11.2 - 2.2 * Math.sin(Math.PI * p) + 2.2 * intro) * k);
+camera.lookAt(0, -0.6 + 1.8 * intro, 0);
     if (Math.abs(progress.current - smooth.current) > 0.0005) invalidate();
   });
 

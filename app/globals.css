@@ -94,3 +94,7 @@ details[open]{display:flex;gap:8px;align-items:center}
 .track.lite .stage::after{display:none}
 .panel h1,.panel h2,.panel p{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 22px rgba(13,36,32,.95)}
 .panel p{color:var(--ink)}
+.panel.top{top:13vh}
+.hero-seal{width:clamp(110px,22vw,150px);filter:drop-shadow(0 0 10px rgba(201,162,75,.6)) drop-shadow(0 0 34px rgba(201,162,75,.35))}
+.seal svg{filter:drop-shadow(0 0 8px rgba(201,162,75,.5))}
+.stage::after{height:30%}
