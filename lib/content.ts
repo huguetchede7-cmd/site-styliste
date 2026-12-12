@@ -6,10 +6,10 @@ export const brand = {
 
 export const panels = [
   { a: -1, b: 0.12, title: brand.name, text: brand.tagline, hero: true },
-  { a: 0.14, b: 0.29, title: 'Une silhouette apparaît', text: 'La pièce se dévoile sous la lumière de l’atelier, avant de tourner devant vous.' },
-  { a: 0.32, b: 0.49, title: 'Le détail d’abord', text: 'Coupe, couture, motif. La caméra s’approche du buste pour montrer ce que l’œil manque de loin.' },
-  { a: 0.52, b: 0.69, title: 'La signature de la collection', text: 'Un autre angle, une autre lecture du vêtement : la matière et le mouvement du tissu.' },
-  { a: 0.72, b: 0.87, title: 'Le lookbook', text: 'Photos et vidéos de la collection, avec titres et informations.' },
+  { a: 0.14, b: 0.29, title: 'Des looks qui racontent', text: 'Chaque tenue mêle les tissus d’ici et des coupes d’aujourd’hui.' },
+  { a: 0.32, b: 0.49, title: 'Le détail fait la pièce', text: 'Coupe, couture, motifs : tout est pensé pour que la tenue vous ressemble.' },
+  { a: 0.52, b: 0.69, title: 'Un look après l’autre', text: 'Continuez à faire défiler : chaque création passe devant vous.' },
+  { a: 0.72, b: 0.87, title: 'Le lookbook', text: 'Les looks de la collection, avec leurs titres et leurs informations.' },
   { a: 0.9, b: 2, title: 'Une pièce pensée pour vous', text: 'Découvrez les collections ou demandez une création sur mesure.', cta: true },
 ];
 

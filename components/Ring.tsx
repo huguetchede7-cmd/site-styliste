@@ -71,7 +71,7 @@ function Looks({ progress, smooth }: { progress: Ref; smooth: Ref }) {
     });
 
     camera.position.set(0, 0.9 - 0.8 * sm(p * 1.4), (11.2 - 2.2 * Math.sin(Math.PI * p)) * k);
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, -0.7, 0);
     if (Math.abs(progress.current - smooth.current) > 0.0005) invalidate();
   });
 

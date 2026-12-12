@@ -89,3 +89,6 @@ details[open]{display:flex;gap:8px;align-items:center}
 @media(min-width:641px){.drawer{display:none}}
 .arow a{text-decoration:none}
 .arow a:hover b{color:var(--gold)}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 85%);pointer-events:none;z-index:1}
+.panel,.bar{z-index:2}
+.track.lite .stage::after{display:none}
